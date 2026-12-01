@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import FondoDecorado from "./FondoDecorado";
 import { FECHA, FECHA_LARGA } from "@/lib/datos";
@@ -15,6 +16,8 @@ export default function SeccionCarta({
   foto: string;
   firma: string;
 }) {
+  const [fotoRota, setFotoRota] = useState(false);
+
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-white">
       <FondoDecorado seed={11} cantidad={28} color="#fbcfe8" />
@@ -57,7 +60,16 @@ export default function SeccionCarta({
                 src={foto}
                 alt="Nosotros"
                 className="h-full w-full object-cover"
+                onError={() => setFotoRota(true)}
               />
+              {fotoRota && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-pink-100 to-rose-100">
+                  <span className="text-5xl">💗</span>
+                  <span className="px-6 text-center text-sm font-medium text-pink-500">
+                    Nuestra foto
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Sello de la fecha */}

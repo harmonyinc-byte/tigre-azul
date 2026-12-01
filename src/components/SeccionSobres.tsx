@@ -17,6 +17,7 @@ export default function SeccionSobres() {
   const [estado, setEstado] = useState<Estado>("esperando");
   const [ganador, setGanador] = useState<number | null>(null);
   const [candidatos, setCandidatos] = useState<number[]>([]);
+  const [fotoRota, setFotoRota] = useState(false);
   const seccionRef = useRef<HTMLElement | null>(null);
   const iniciadoRef = useRef(false);
 
@@ -216,7 +217,16 @@ export default function SeccionSobres() {
                     src={SobreGanador.imagen}
                     alt={SobreGanador.nombre}
                     className="h-full w-full object-cover"
+                    onError={() => setFotoRota(true)}
                   />
+                  {fotoRota && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-pink-100 to-rose-100">
+                      <span className="text-5xl">✈️</span>
+                      <span className="text-sm font-medium text-pink-500">
+                        {SobreGanador.nombre}
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-pink-900/40 via-transparent to-transparent" />
                   <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-pink-600 backdrop-blur">
                     Destino secreto

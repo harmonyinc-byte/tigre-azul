@@ -2,7 +2,6 @@ import { asset } from "./assets";
 
 export const FECHA = "02/12/2023";
 export const FECHA_LARGA = "2 de diciembre de 2023";
-export const ANIVERSARIO = "3 años";
 
 export type Destino = {
   slug: string;

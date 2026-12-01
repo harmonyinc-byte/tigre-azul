@@ -13,6 +13,7 @@ import { DESTINOS } from "@/lib/datos";
 export default function SeccionExposicion() {
   const [indice, setIndice] = useState(0);
   const [visible, setVisible] = useState(true);
+  const [fotoRota, setFotoRota] = useState<string | null>(null);
   const contenedorRef = useRef<HTMLDivElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -91,8 +92,19 @@ export default function SeccionExposicion() {
                   exit={{ opacity: 0, scale: 0.96, filter: "blur(6px)" }}
                   transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 h-full w-full object-cover object-center"
+                  onError={() => setFotoRota(destino.slug)}
                 />
               </AnimatePresence>
+
+              {/* Si la foto no carga, se ve un recambio elegante */}
+              {fotoRota === destino.slug && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-pink-100 to-rose-100">
+                  <span className="text-4xl">📷</span>
+                  <span className="px-4 text-center text-xs font-medium text-pink-500">
+                    {destino.nombre}
+                  </span>
+                </div>
+              )}
 
               {/* Etiqueta arriba */}
               <div className="absolute left-4 top-4 flex flex-wrap items-center gap-1.5 sm:left-5 sm:top-5 sm:gap-2">
