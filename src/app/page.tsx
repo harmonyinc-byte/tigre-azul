@@ -8,6 +8,7 @@ import SeccionViajes from "@/components/SeccionViajes";
 import SeccionExposicion from "@/components/SeccionExposicion";
 import SeccionAudio from "@/components/SeccionAudio";
 import SeccionSobres from "@/components/SeccionSobres";
+import LectorVoz from "@/components/LectorVoz";
 import { asset } from "@/lib/assets";
 
 export default function Page() {
@@ -31,6 +32,9 @@ export default function Page() {
 
   return (
     <main className="relative min-h-[100svh] w-full bg-white">
+      {/* Lector en voz alta: botón fijo arriba del todo */}
+      <LectorVoz />
+
       <AnimatePresence mode="wait">
         {fase === "globo" ? (
           <motion.div

@@ -42,7 +42,7 @@ export default function GloboCorazon({ onExplode }: { onExplode: () => void }) {
         style={{ width: 220, height: 220 }}
       />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5">
+      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 pt-24 sm:pt-28">
         {/* Fecha arriba, discreta */}
         <motion.p
           initial={{ opacity: 0, y: -14 }}

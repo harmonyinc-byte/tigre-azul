@@ -312,7 +312,7 @@ export default function SeccionSobres() {
               <span className="h-px w-10 bg-pink-200" />
             </div>
             <p className="text-sm text-stone-400">
-              Te quiero. Hoy, mañana y en cada viaje que viene.
+              Te quiero. Hoy, mañana y siempre.
             </p>
           </div>
         </motion.div>

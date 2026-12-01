@@ -22,7 +22,7 @@ export default function SeccionCarta({
     <section className="relative min-h-[100svh] w-full overflow-hidden bg-white">
       <FondoDecorado seed={11} cantidad={28} color="#fbcfe8" />
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-5xl flex-col items-center justify-center gap-12 px-5 py-20 sm:px-6 sm:py-24">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-5xl flex-col items-center justify-center gap-12 px-5 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-32">
         {/* Encabezado */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
