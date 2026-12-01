@@ -64,11 +64,7 @@ export default function Page() {
 
             <SeccionViajes />
             <SeccionExposicion />
-            <SeccionAudio
-              audioSrc={asset("/audio/carta.mp3")}
-              videoSrc={asset("/video/nosotros.mp4")}
-              poster={asset("/img/costa.jpg")}
-            />
+            <SeccionAudio audioSrc={asset("/audio/carta.m4a")} />
             <SeccionSobres />
           </motion.div>
         )}

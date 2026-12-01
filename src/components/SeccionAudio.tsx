@@ -7,19 +7,14 @@ import FondoDecorado from "./FondoDecorado";
 /**
  * Sección de audio: un espectro de barras que reacciona
  * al sonido real (Web Audio API) y una carta de audio.
- * Debajo, un reproductor de vídeo para un vídeo en directo.
  */
 
 const BARRAS = 56;
 
 export default function SeccionAudio({
   audioSrc,
-  videoSrc,
-  poster,
 }: {
   audioSrc?: string;
-  videoSrc?: string;
-  poster: string;
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -30,10 +25,7 @@ export default function SeccionAudio({
   const [reproduciendo, setReproduciendo] = useState(false);
   const [progreso, setProgreso] = useState(0);
   const [duracion, setDuracion] = useState(0);
-  const [videoEnPlay, setVideoEnPlay] = useState(false);
   const [errorAudio, setErrorAudio] = useState(false);
-  const [errorVideo, setErrorVideo] = useState(false);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   /* ---------- Espectro con Web Audio API ---------- */
   const pintarEspectro = () => {
@@ -137,18 +129,6 @@ export default function SeccionAudio({
     }
   };
 
-  /* ---------- Reproductor de vídeo ---------- */
-  const alternarVideo = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().then(() => setVideoEnPlay(true)).catch(() => {});
-    } else {
-      v.pause();
-      setVideoEnPlay(false);
-    }
-  };
-
   const formatear = (s: number) => {
     if (!Number.isFinite(s)) return "0:00";
     const m = Math.floor(s / 60);
@@ -157,7 +137,6 @@ export default function SeccionAudio({
   };
 
   const hayAudio = Boolean(audioSrc) && !errorAudio;
-  const hayVideo = Boolean(videoSrc) && !errorVideo;
 
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-b from-rose-50 via-white to-pink-100">
@@ -307,7 +286,7 @@ export default function SeccionAudio({
                     <>
                       No se encontró el archivo. Colócalo en{" "}
                       <code className="font-mono">public/audio/</code> como{" "}
-                      <code className="font-mono">carta.mp3</code>.
+                      <code className="font-mono">carta.m4a</code>.
                     </>
                   ) : (
                     <>
@@ -322,90 +301,6 @@ export default function SeccionAudio({
           </div>
         </motion.div>
 
-        {/* Vídeo en directo */}
-        {hayVideo && (
-          <motion.div            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 1, delay: 0.1 }}
-            className="relative mt-14 overflow-hidden rounded-[2.5rem] border-[6px] border-white bg-black shadow-[0_30px_80px_-28px_rgba(190,24,93,0.5)]"
-          >
-            <video
-              ref={videoRef}
-              src={videoSrc}
-              poster={poster}
-              playsInline
-              className="aspect-[9/16] w-full object-cover"
-              onPlay={() => setVideoEnPlay(true)}
-              onPause={() => setVideoEnPlay(false)}
-              onError={() => setErrorVideo(true)}
-            />
-
-            {!videoEnPlay && (
-              <button
-                type="button"
-                onClick={alternarVideo}
-                className="absolute inset-0 flex items-center justify-center bg-black/25 backdrop-blur-[2px]"
-                aria-label="Reproducir vídeo"
-              >
-                <motion.span
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="flex h-20 w-20 items-center justify-center rounded-full bg-white/95 text-3xl text-pink-500 shadow-2xl"
-                >
-                  ▶
-                </motion.span>
-              </button>
-            )}
-
-            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-14">
-              <p className="text-sm font-semibold text-white">En directo</p>
-              <p className="text-xs text-white/70">
-                Un vídeo nuestro · 02/12/2023
-              </p>
-            </div>
-          </motion.div>
-        )}
-
-        {/* Aviso si falta el vídeo */}
-        {!hayVideo && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8 }}
-            className="relative mt-14 overflow-hidden rounded-[2.5rem] border-[6px] border-white bg-black/5 p-8 text-center"
-          >
-            <div
-              className="absolute inset-0 opacity-70"
-              style={{
-                backgroundImage: `url(${poster})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            />
-            <div className="absolute inset-0 bg-white/85 backdrop-blur-[2px]" />
-            <div className="relative">
-              <span className="text-4xl">🎬</span>
-              <p className="mt-4 text-sm font-semibold text-pink-600">
-                Aquí irá tu vídeo
-              </p>
-              <p className="mt-1.5 text-xs text-stone-500">
-                {errorVideo ? (
-                  <>
-                    Colócalo en <code className="font-mono">public/video/</code> como{" "}
-                    <code className="font-mono">nosotros.mp4</code>.
-                  </>
-                ) : (
-                  <>
-                    Sube el vídeo a <code className="font-mono">public/video/</code>{" "}
-                    y asígnalo en <code className="font-mono">videoSrc</code>.
-                  </>
-                )}
-              </p>
-            </div>
-          </motion.div>
-        )}
       </div>
     </section>
   );

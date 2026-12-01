@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import FondoDecorado from "./FondoDecorado";
-import { FECHA, FECHA_LARGA } from "@/lib/datos";
+import { FECHA_LARGA } from "@/lib/datos";
 
 /**
  * Sección de apertura: texto de bienvenida + foto + la fecha
@@ -32,16 +32,17 @@ export default function SeccionCarta({
           className="text-center"
         >
           <h2 className="font-serif text-[2.2rem] leading-[1.08] tracking-tight text-pink-700 sm:text-6xl">
-            Tres años de
+            PARA EL AMOR
             <span className="block bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 bg-clip-text text-transparent">
-              nosotros dos
+              DE MI VIDA
             </span>
           </h2>
 
           <p className="mx-auto mt-7 max-w-xl text-[15px] leading-relaxed text-stone-500 sm:text-base">
-            Hay fechas que no se olvidan, se llevan. Y desde la nuestra, cada día
-            ha tenido algo de ti: un mensaje, una risa, un viaje improvisado.
-            Esto no es una web, es una carta abierta. Deslízala.
+            Hola amor espero que en estos 3 años estes siendo tan feliz como yo.
+            te juro que eres el amor de mi vida y estos 3 años han sido
+            increibles eres la mejor persona que conozco y te amo con toda mi
+            vida
           </p>
         </motion.div>
 
@@ -105,17 +106,19 @@ export default function SeccionCarta({
             </span>
 
             <p className="font-serif text-lg leading-[1.85] text-stone-600 sm:text-xl">
-              Te escribo esto para que quede escrito, aunque ya sabes leerlo en
-              mis ojos. Empezamos el{" "}
-              <span className="font-semibold text-pink-600">{FECHA}</span> y
-              desde entonces cada plan, cada broma, cada{" "}
-              <span className="italic text-pink-600">&ldquo;te quiero&rdquo;</span> ha sido
-              lo mejor de cada día.
+              Hola amor, este regalo significa mucho para mi porque hacemos 3
+              años y estoy orgulloso de todo lo que hemos construido y avanzado
+              en toda la relacion y hay algo claro que he sacado y es que sin
+              ti... no seria nada.
             </p>
 
             <p className="mt-6 font-serif text-lg leading-[1.85] text-stone-600 sm:text-xl">
-              Gracias por el viaje, por los planes locos y por aguantarme, por
-              elegirme una y otra vez.
+              eres la mejor mi vida{" "}
+              <span className="font-semibold text-pink-600">
+                Te amo Te amo Te amo!!
+              </span>{" "}
+              eres la mejor del mundo y cada abrazo y cada beso es lo que hace
+              que me levante feliz gracias por tantos momentos mi vida.
             </p>
 
             <div className="mt-8 flex items-end justify-between gap-4 border-t border-dashed border-pink-200 pt-6">

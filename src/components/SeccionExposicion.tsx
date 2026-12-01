@@ -62,12 +62,9 @@ export default function SeccionExposicion() {
           className="text-center"
         >
           <h2 className="font-serif text-[2.1rem] leading-tight tracking-tight text-pink-700 sm:text-5xl">
-            Frames de nosotros
+            Los mejores mementos vividos que valen mas una imagen que mil
+            palabras
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-stone-500">
-            Las fotos van pasando solas, como los recuerdos cuando te cuento
-            cada viaje. Tú solo míralas.
-          </p>
         </motion.div>
 
         {/* Lámina de exposición */}
@@ -106,16 +103,6 @@ export default function SeccionExposicion() {
                 </div>
               )}
 
-              {/* Etiqueta arriba */}
-              <div className="absolute left-4 top-4 flex flex-wrap items-center gap-1.5 sm:left-5 sm:top-5 sm:gap-2">
-                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-pink-600 backdrop-blur sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
-                  {destino.etiqueta}
-                </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-stone-500 backdrop-blur sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
-                  {destino.fecha}
-                </span>
-              </div>
-
               {/* Número de lámina */}
               <span className="absolute right-4 top-4 rounded-full bg-black/30 px-2.5 py-1 text-[10px] font-bold tracking-widest text-white backdrop-blur sm:right-5 sm:top-5 sm:px-3 sm:text-[11px]">
                 {String(indice + 1).padStart(2, "0")} /{" "}
@@ -126,8 +113,8 @@ export default function SeccionExposicion() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent" />
             </div>
 
-            {/* Texto debajo de la foto */}
-            <div className="min-h-[170px] bg-white p-6 sm:min-h-[190px] sm:p-9">
+            {/* Nombre del destino debajo de la foto */}
+            <div className="bg-white px-6 py-8 sm:px-9 sm:py-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={destino.slug}
@@ -135,23 +122,16 @@ export default function SeccionExposicion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="text-center"
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 className="font-serif text-3xl font-bold leading-none tracking-tight text-pink-700 sm:text-5xl">
-                      {destino.nombre}
-                    </h3>
-                    <p className="font-serif text-base italic text-pink-400 sm:text-lg">
-                      {destino.subtitulo}
-                    </p>
-                  </div>
+                  <h3 className="font-serif text-3xl font-bold leading-none tracking-tight text-pink-700 sm:text-5xl">
+                    {destino.nombre}
+                  </h3>
 
-                  <p className="mt-4 text-[14px] leading-relaxed text-stone-500 sm:mt-5 sm:text-[15px]">
-                    {destino.texto}
-                  </p>
-
-                  <div className="mt-5 flex items-center gap-3 sm:mt-6">
-                    <span className="h-px flex-1 bg-gradient-to-r from-pink-200 to-transparent" />
+                  <div className="mt-5 flex items-center justify-center gap-3 sm:mt-6">
+                    <span className="h-px w-16 bg-gradient-to-r from-transparent to-pink-200" />
                     <span className="text-pink-300">♥</span>
+                    <span className="h-px w-16 bg-gradient-to-l from-transparent to-pink-200" />
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -172,10 +152,6 @@ export default function SeccionExposicion() {
               </span>
             ))}
           </div>
-
-          <p className="mt-4 text-center text-[11px] font-medium uppercase tracking-[0.28em] text-pink-300">
-            Las fotos van pasando solas
-          </p>
         </motion.div>
       </div>
     </section>
